@@ -1,0 +1,359 @@
+:root {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --ink: #1B2333;
+    --muted: #6B7385;
+    --accent: #FF6B35;
+    --accent-dark: #E2551F;
+    --mint: #2EC4B6;
+    --line: #E3E6EC;
+
+    --font-display: "Poppins", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+.sr_only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+/* ---------- Nav ---------- */
+nav {
+    background-color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0 40px;
+}
+
+#logo_box {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#logo {
+    height: 36px;
+    width: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+#search_container {
+    height: 100%;
+    width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#search_container > input {
+    height: 42px;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 21px;
+    padding: 0 18px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    background-color: var(--bg);
+    color: var(--muted);
+}
+
+#link {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+#link > a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#link > a:hover {
+    color: var(--accent);
+}
+
+#cartBadge {
+    background-color: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Breadcrumb ---------- */
+#breadcrumb {
+    padding: 24px 60px 0;
+}
+
+#breadcrumb a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#breadcrumb a:hover {
+    color: var(--accent);
+}
+
+/* ---------- Product box ---------- */
+.box {
+    display: flex;
+    min-height: 460px;
+    width: min(90vw, 900px);
+    margin: 24px auto 40px;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(27, 35, 51, 0.1);
+    overflow: hidden;
+    background-color: var(--surface);
+}
+
+.leftBox {
+    background-color: #EFE9FB;
+    width: 42%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.leftBox > img {
+    max-height: 340px;
+    max-width: 100%;
+    object-fit: contain;
+    transform: scale(1.25);
+}
+
+.rightBox {
+    width: 58%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rightBox h1 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.rightBox p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.productTitle {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.price_line {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent) !important;
+}
+
+.rating_line {
+    color: var(--mint) !important;
+    letter-spacing: 1px;
+}
+
+.action_row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.action_row button {
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 23px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#addToCartBtn {
+    background-color: var(--accent);
+    color: white;
+}
+
+#addToCartBtn:hover {
+    background-color: var(--accent-dark);
+}
+
+#addToCartBtn:active {
+    transform: scale(0.97);
+}
+
+#addToCartBtn.added {
+    background-color: var(--mint);
+}
+
+#wishlistBtn {
+    background-color: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line) !important;
+}
+
+#wishlistBtn.active {
+    background-color: #FFF1EC;
+    color: var(--accent);
+}
+
+/* ---------- Reviews ---------- */
+#reviewsSection {
+    width: min(90vw, 900px);
+    margin: 0 auto 60px;
+    background-color: var(--surface);
+    border-radius: 24px;
+    padding: 30px 36px;
+    box-shadow: 0 8px 24px rgba(27, 35, 51, 0.06);
+}
+
+#reviewsSection h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.review_Card {
+    background-color: var(--bg);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+.reviewHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.reviewHead h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.reviewHead .stars {
+    color: var(--mint);
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.review_Card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.no_reviews {
+    color: var(--muted);
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+#newReviewBox {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#newReview {
+    flex: 1;
+    height: 48px;
+    border-radius: 24px;
+    font-size: 15px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    font-family: var(--font-body);
+    outline: none;
+}
+
+#newReview:focus {
+    border-color: var(--accent);
+}
+
+#submitReviewBtn {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 24px;
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: var(--ink);
+    cursor: pointer;
+}
+
+#submitReviewBtn:hover {
+    background-color: #2A3350;
+}
+
+@media (max-width: 760px) {
+    .box {
+        flex-direction: column;
+        width: 92vw;
+    }
+    .leftBox, .rightBox {
+        width: 100%;
+    }
+    #breadcrumb {
+        padding: 20px 24px 0;
+    }
+    #reviewsSection {
+        width: 92vw;
+        padding: 24px;
+    }
+    #newReviewBox {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Shopping</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="home.css" />
+
+    <!-- Replace with your real logo once uploaded next to this file,
+         e.g. src="./logo.png" -->
+    <link rel="shortcut icon" href="E:\ProjectTraining\pic\logo.png" type="image/x-icon" />
+</head>
+
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <div id="logo_box">
+                <img id="logo" src="E:\ProjectTraining\pic\logo.png" alt="Quick Shopping logo" />
+                <span class="brand">Quick Shopping</span>
+            </div>
+
+            <div id="search_container">
+                <input
+                    type="text"
+                    name="SearchProduct"
+                    id="SearchProduct"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                />
+            </div>
+
+            <div id="link">
+                <a href="./home.html">Home</a>
+                <a href="./cart.html" id="cartLink">Cart <span id="cartBadge">0</span></a>
+                <a href="#">Profile</a>
+            </div>
+        </nav>
+
+        <section id="hero">
+            <h1>Good stuff, quick.</h1>
+            <p>Browse, search, and check the details — no fuss, no delay.</p>
+        </section>
+    </header>
+
+    <main id="root"></main>
+
+    <footer>
+        <div class="footer_col">
+            <span class="brand footer_brand">Quick Shopping</span>
+            <p>Everyday products, honest prices, zero hassle.</p>
+        </div>
+        <div class="footer_col">
+            <h3>Quick Links</h3>
+            <a href="./home.html">Home</a>
+            <a href="./cart.html">Cart</a>
+            <a href="#">Profile</a>
+        </div>
+        <div class="footer_col">
+            <h3>Contact</h3>
+            <p>support@quickshopping.example</p>
+            <p>Mon–Sat, 9am–7pm</p>
+        </div>
+        <p class="footer_bottom">&copy; 2026 Quick Shopping. All rights reserved.</p>
+    </footer>
+
+    <div id="popUpOverlay">
+        <div id="popUp" role="dialog" aria-labelledby="popUpTitle">
+            <h1 id="popUpTitle">Welcome! 🎉</h1>
+            <p>Here's <strong>10% off</strong> your first order today.</p>
+            <p class="promo_code">CODE: QUICK10</p>
+            <button id="btn">Close</button>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

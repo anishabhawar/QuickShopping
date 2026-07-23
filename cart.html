@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Shopping - Your Cart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="cart.css" />
+    <link rel="shortcut icon" href="https://dummyjson.com/icon.png" type="image/x-icon" />
+</head>
+
+<body>
+    <nav aria-label="Main navigation">
+        <div id="logo_box">
+            <img id="logo" src="https://dummyjson.com/icon.png" alt="Quick Shopping logo" />
+            <span class="brand">Quick Shopping</span>
+        </div>
+
+        <div id="search_container">
+            <label for="SearchProduct" class="sr_only">Search</label>
+            <input
+                type="text"
+                name="SearchProduct"
+                id="SearchProduct"
+                disabled
+                placeholder="Search (disabled here)"
+            />
+        </div>
+
+        <div id="link">
+            <a href="./home.html">Home</a>
+            <a href="./cart.html" id="cartLink">Cart <span id="cartBadge">0</span></a>
+            <a href="#">Profile</a>
+        </div>
+    </nav>
+
+    <div id="breadcrumb">
+        <a href="./home.html">&larr; Continue shopping</a>
+    </div>
+
+    <main id="cartPage">
+        <h1>Your Cart</h1>
+        <div id="cartItems"></div>
+        <div id="cartSummary"></div>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>

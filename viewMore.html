@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Shopping - Product Details</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="viewMore.css" />
+    <link rel="shortcut icon" href="E:\ProjectTraining\pic\logo.png" type="image/x-icon" />
+</head>
+
+<body>
+    <nav aria-label="Main navigation">
+        <div id="logo_box">
+            <img id="logo" src="E:\ProjectTraining\pic\logo.png" alt="Quick Shopping logo" />
+            <span class="brand">Quick Shopping</span>
+        </div>
+
+        <div id="search_container">
+            <label for="SearchProduct" class="sr_only">Search</label>
+            <input
+                type="text"
+                name="SearchProduct"
+                id="SearchProduct"
+                disabled
+                placeholder="Search (disabled here)"
+            />
+        </div>
+
+        <div id="link">
+            <a href="./home.html">Home</a>
+            <a href="./cart.html" id="cartLink">Cart <span id="cartBadge">0</span></a>
+            <a href="#">Profile</a>
+        </div>
+    </nav>
+
+    <div id="breadcrumb">
+        <a href="./home.html">&larr; Back to shop</a>
+    </div>
+
+    <main id="product"></main>
+
+    <section id="reviewsSection">
+        <h2>Reviews</h2>
+        <div id="reviews"></div>
+
+        <div id="newReviewBox">
+            <input id="newReview" type="text" placeholder="Share your thoughts..." />
+            <button id="submitReviewBtn">Submit Feedback</button>
+        </div>
+    </section>
+
+    <script src="viewMore.js"></script>
+</body>
+</html>

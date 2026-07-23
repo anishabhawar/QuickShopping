@@ -1,0 +1,456 @@
+:root {
+    /* Color tokens */
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --ink: #1B2333;
+    --muted: #6B7385;
+    --accent: #FF6B35;   /* tangerine — price / CTA */
+    --accent-dark: #E2551F;
+    --mint: #2EC4B6;     /* rating / success */
+    --line: #E3E6EC;
+
+    /* Type tokens */
+    --font-display: "Poppins", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--ink);
+}
+
+/* ---------- Nav ---------- */
+nav {
+    background-color: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    width: 100%;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0 40px;
+}
+
+#logo_box {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#logo {
+    height: 36px;
+    width: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--ink);
+}
+
+#search_container {
+    height: 100%;
+    width: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#search_container > input {
+    height: 42px;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 21px;
+    padding: 0 18px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    background-color: var(--bg);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#search_container > input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+}
+
+#link {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+#link > a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#cartBadge {
+    background-color: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#link > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background-color: var(--accent);
+    transition: width 0.2s ease;
+}
+
+#link > a:hover::after {
+    width: 100%;
+}
+
+/* ---------- Hero ---------- */
+#hero {
+    padding: 56px 40px 40px;
+    text-align: center;
+}
+
+#hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 44px);
+    margin-bottom: 12px;
+}
+
+#hero p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* ---------- Product grid ---------- */
+#root {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+    padding: 20px 40px 70px;
+    min-height: 40vh;
+}
+
+.empty_state {
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 0;
+    font-size: 16px;
+}
+
+/* Price-tag card */
+.card {
+    background-color: var(--surface);
+    height: 460px;
+    width: 300px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(27, 35, 51, 0.08);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(27, 35, 51, 0.14);
+}
+
+/* the punched "tag hole" in the corner */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--bg);
+    border: 2px solid var(--line);
+    z-index: 2;
+}
+
+.img_Container{
+    padding:20px;
+}
+
+.img_Container img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transform:none;
+}
+
+.card:hover .img_Container > img {
+    transform: scale(1.45);
+}
+
+.main_container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 18px;
+}
+
+.main_container h2 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.main_container p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.main_container p span {
+    color: var(--ink);
+}
+
+.price_tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent) !important;
+    font-size: 16px !important;
+}
+
+.rating_row {
+    color: var(--mint) !important;
+    letter-spacing: 1px;
+}
+
+.card_actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.ViewContainer {
+    height: 42px;
+    flex: 1;
+    background-color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: background-color 0.15s ease;
+}
+
+.ViewContainer:hover {
+    background-color: var(--accent-dark);
+}
+
+.ViewContainer > a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.quickAddBtn {
+    height: 42px;
+    width: 42px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background-color: var(--bg);
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.quickAddBtn:hover {
+    background-color: #FFF1EC;
+    border-color: var(--accent);
+}
+
+.quickAddBtn.added {
+    background-color: var(--mint);
+    border-color: var(--mint);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: var(--ink);
+    color: #C9CEDA;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 48px 60px 20px;
+    position: relative;
+}
+
+.footer_col {
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer_brand {
+    color: white;
+    margin-bottom: 4px;
+}
+
+.footer_col h3 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.footer_col a {
+    color: #C9CEDA;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer_col a:hover {
+    color: var(--accent);
+}
+
+.footer_col p {
+    font-size: 14px;
+}
+
+.footer_bottom {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    color: #8891A3;
+    padding-top: 24px;
+    margin-top: 8px;
+    border-top: 1px solid #2C3550;
+}
+
+/* ---------- Popup (welcome coupon ticket) ---------- */
+#popUpOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 24, 38, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    animation: fadeIn 0.2s ease;
+}
+
+#popUpOverlay.hidden {
+    display: none;
+}
+
+#popUp {
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px 36px;
+    width: min(90vw, 380px);
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    border: 2px dashed var(--accent);
+    animation: popIn 0.25s ease;
+}
+
+#popUp h1 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+#popUp p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.promo_code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent) !important;
+    letter-spacing: 1px;
+    margin-bottom: 20px !important;
+}
+
+#btn {
+    height: 30px;
+    padding: 30px;
+    background-color: var(--accent);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#btn:hover {
+    background-color: var(--accent-dark);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    nav {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 20px;
+        gap: 12px;
+    }
+    #search_container {
+        order: 3;
+        width: 100%;
+    }
+    #link {
+        gap: 20px;
+    }
+    footer {
+        padding: 40px 24px 20px;
+        justify-content: flex-start;
+    }
+}
